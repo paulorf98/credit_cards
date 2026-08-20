@@ -1,17 +1,30 @@
 #include <stdio.h>
-#include <cs50.h>
 
 void luhn_logic(void);
+
+long long get_long(void);
 
 int main(void)
 {
     luhn_logic();
 }
 
+long long get_long(void)
+{
+    long long number;
+    do
+    {
+        printf("Card number: ");
+        scanf("%lld", &number);
+    } while (number <=0);
+
+    return number;
+}
+
 void luhn_logic(void)
 {
-    long card = get_long("Number: ");
-    long card_backup = card;
+    long long card = get_long();
+    long long card_backup = card;
     int total = 0;
     int toggle = 0;
     int digits = 0;
@@ -49,7 +62,7 @@ void luhn_logic(void)
     // checks if the card is valid
     if (total % 10 != 0)
     {
-        printf("INVALID!\n");
+        printf("INVALID\n");
         return;
     }
 

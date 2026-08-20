@@ -1,9 +1,3 @@
-```
-⚠️ NOTE: This program uses the official CS50 library (`cs50.h`).
-It will NOT compile or run on a standard machine unless you have the CS50 library
-installed or you are running it inside the CS50 environment/codespace.
-```
-
 ````markdown
 # Credit Card Validator
 
@@ -23,7 +17,7 @@ This project takes a credit card number as input and:
    - Visa
 5. Returns `INVALID` if the number doesn't pass the validation.
 
-The project was developed in **C** using the `cs50.h` library.
+The project was developed in **C**.
 
 ## 🧠 Luhn Algorithm
 
@@ -65,7 +59,6 @@ INVALID
 
 * C
 * `stdio.h`
-* `cs50.h`
 * Luhn algorithm
 
 ## Project Structure
@@ -97,7 +90,7 @@ make credit
 Alternatively:
 
 ```bash
-clang credit.c -o credit -lcs50
+clang credit.c -o credit
 ```
 
 ### 3. Run the program
@@ -156,7 +149,7 @@ The `luhn_logic()` function handles the entire validation process.
 First, the program gets the card number:
 
 ```c
-long card = get_long("Number: ");
+long long card = get_long();
 ```
 
 It then processes the number one digit at a time:
@@ -197,7 +190,7 @@ After processing all digits, the program checks whether the total is divisible b
 ```c
 if (total % 10 != 0)
 {
-    printf("INVALID!\n");
+    printf("INVALID\n");
     return;
 }
 ```
